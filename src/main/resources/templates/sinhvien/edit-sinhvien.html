@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Sửa sinh viên</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/magnific-popup.css}">
+    <link rel="stylesheet" th:href="@{/css/tooplate-style.css}">
+</head>
+<body>
+
+<h2>Sửa sinh viên</h2>
+
+<form th:action="@{/sinhvien/update}" th:object="${sinhvien}" method="post">
+    <label>Tên:</label>
+    <input type="text" th:field="*{ten}">
+    <br><br>
+
+    <label>Email:</label>
+    <input type="text" th:field="*{tuoi}">
+    <br><br>
+
+    <label>Ngành:</label>
+    <input type="text" th:field="*{khoa}">
+    <br><br>
+
+    <button type="submit">Lưu</button>
+</form>
+
+<a th:href="@{/sinhvien}">Quay lại</a>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<p style="color:green" th:if="${message}" th:text="${message}"></p>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Giỏ hàng</title>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+
+<h2>Giỏ hàng của bạn</h2>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>Tên sản phẩm</th>
+        <th>Giá</th>
+        <th>Số lượng</th>
+        <th>Tổng</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="item : ${cart}">
+        <td th:text="${item.name}"></td>
+        <td th:text="${item.price}"></td>
+        <td th:text="${item.quantity}"></td>
+        <td th:text="${item.price * item.quantity}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+
+<h3>
+    Tổng tiền:
+    <span th:text="${totalPrice}"></span> VNĐ
+</h3>
+
+<br>
+
+<!-- Nút Thanh Toán -->
+<form th:action="@{/cart/checkout}" method="post">
+    <button type="submit"
+            style="padding:10px 20px;background:green;color:white;border:none;border-radius:5px;">
+        Thanh Toán
+    </button>
+</form>
+
+</body>
+</html>
